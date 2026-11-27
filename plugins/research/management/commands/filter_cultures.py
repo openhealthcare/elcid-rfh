@@ -16,9 +16,9 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
 
         with open('/tmp/allcultures.csv', 'r') as fh:
-            data = csv.reader(fh)
+#            data = csv.reader(fh)
 
-            for line in data:
+            for line in fh:
 
                 for text in search_strings:
                     if text in line:
