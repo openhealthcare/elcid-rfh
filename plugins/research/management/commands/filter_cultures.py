@@ -15,7 +15,7 @@ search_strings = [
 class Command(BaseCommand):
     def handle(self, *args, **options):
 
-        with csv.read(open('/tmp/allcultures.csv', 'r')) as csvfile:
+        with csv.reader(open('/tmp/allcultures.csv', 'r')) as csvfile:
             for line in csvfile:
 
                 for text in search_strings:
