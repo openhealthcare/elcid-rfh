@@ -42,4 +42,12 @@ urlpatterns = [
         views.StudyDownloadView.as_view(),
         name='research_study_download_data'
     ),
+
+    path(
+        'templates/research/study/samples/',
+        views.StudySamplesView.as_view(),
+        name='research_study_samples'
+    ),
+
+
 ]

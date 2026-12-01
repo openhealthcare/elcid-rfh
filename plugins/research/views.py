@@ -234,7 +234,7 @@ class StudyAddParticipantsView(AbstractStudyDetailTemplateView):
 
 
 class StudyParticipantListView(AbstractStudyDetailTemplateView):
-    """api
+    """
     Detail view for study participants
     """
     template_name = "research/study_participant_list.html"
@@ -276,3 +276,19 @@ class StudyDownloadView(LoginRequiredMixin, View):
         response = customisables.download(study)
 
         return response
+
+
+class StudySamplesView(AbstractStudyDetailTemplateView):
+    """
+    Show matched samples for this study from our lab feed
+    """
+    template_name = 'research/study_samples.html'
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+
+        context['study'] = self.study
+
+        context['samples'] = models.ResearchTriggerTest.objects.all()
+
+        return context

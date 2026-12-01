@@ -153,8 +153,18 @@ class TBCustomStudy(StudyDefaults):
         return response
 
 
+class Cultureexamplestudy(StudyDefaults):
+    """
+    study that records data on certain +ve tests
+    """
+    study_name    = 'Micro'
+    template_name = 'custom_studies/micro.html'
+
+
+
 STUDY_OVERRIDES = [
-    TBCustomStudy
+    TBCustomStudy,
+    Cultureexamplestudy
 ]
 
 def get_study_class(name):

@@ -1,0 +1,9 @@
+{% extends 'research/study_detail.html' %}
+
+{% block extra_study_nav %}
+<div class="col-md-2 {% block active_sample_list %}{% endblock %}">
+  <a class="orange-link bl" href="/#/research/study/{{study.id }}/samples/">
+    Samples
+  </a>
+</div>
+{% endblock %}

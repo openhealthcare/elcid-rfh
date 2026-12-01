@@ -1,0 +1,53 @@
+{% extends 'custom_studies/micro.html' %}
+{% block active_overview %}{% endblock %}
+{% block active_sample_list %}active{% endblock %}
+{% block study_body %}
+<div class="panel-body">
+  <h2>
+    Study Samples
+  </h2>
+
+  <table class="table table-striped">
+    <tr>
+      <th>
+        Lab number
+      </th>
+      <th>
+        Sample datetime
+      </th>
+      <th>
+        Organism
+      </th>
+      <th>
+        Saved
+      </th>
+      <th>
+        Location
+      </teh>
+      <th>
+        Prepared
+      </th>
+      <th>
+        Transferred
+      </th>
+      <th>
+        Transfer date
+      </th>
+    </tr>
+   {% for sample in samples %}
+   <tr>
+     <td>{{ sample.lab_number }}</td>
+      <td>{{ sample.observation_datetime }}</td>
+      <td>{{ sample.organism }}</td>
+      <td>{{ sample.sample_saved }}</td>
+      <td>{{ sample.sample_location }}</td>
+      <td>{{ sample.sample_prepared }}</td>
+      <td>{{ sample.sample_transferred }}</td>
+      <td>{{ sample.date_transferred }}</td>
+   </tr>
+   {% endfor %}
+  </table>
+
+
+</div>
+{% endblock %}

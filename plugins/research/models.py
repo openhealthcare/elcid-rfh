@@ -141,4 +141,8 @@ class ResearchTriggerTest(models.Model):
     value                = models.TextField(blank=True, null=True)
     organism             = models.CharField(blank=True, null=True, max_length=255)
     # Study specific fields
-    sample_prepared      = None
+    sample_saved         = models.BooleanField(default=False)
+    sample_location      = models.CharField(blank=True, null=True, max_length=255)
+    sample_prepared      = models.BooleanField(default=False)
+    sample_transferred   = models.BooleanField(default=False)
+    date_transferred     = models.DateField(blank=True, null=True)
