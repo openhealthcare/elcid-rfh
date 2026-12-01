@@ -157,7 +157,7 @@ class Cultureexamplestudy(StudyDefaults):
     """
     study that records data on certain +ve tests
     """
-    study_name    = 'ARMBENCH'
+    study_name    = 'AMRBENCH'
     template_name = 'custom_studies/micro.html'
 
 
