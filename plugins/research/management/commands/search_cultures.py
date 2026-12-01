@@ -47,7 +47,7 @@ class Command(BaseCommand):
 
             for term in search_strings:
                 if term in observation.observation_value:
-                    tt         = ResearchTriggerTest()
+                    tt         = models.ResearchTriggerTest()
                     tt.patient    = observation.test.patient
                     tt.lab_number = observation.test.lab_number
                     tt.observation_datetime = observation.test.datetime_ordered
@@ -55,7 +55,7 @@ class Command(BaseCommand):
                     tt.value = observation.observation_value
                     tt.organism = term
                     tt.save()
-                    count = ResearchTriggerTest.objects.all().count()
+                    count = models.ResearchTriggerTest.objects.all().count()
                     print(f"Saved {count}")
 
                     # TODO: Probably swap for 'continue' above
