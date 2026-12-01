@@ -4,7 +4,7 @@
 {% block study_body %}
 <div class="panel-body">
   <h2>
-    Study Samples
+    Study Samples ({{ sample_count }})
   </h2>
 
   <table class="table table-striped">
@@ -33,6 +33,9 @@
       <th>
         Transfer date
       </th>
+      <th>
+        Edit
+      </th>
     </tr>
    {% for sample in samples %}
    <tr>
@@ -43,7 +46,12 @@
       <td>{{ sample.sample_location }}</td>
       <td>{{ sample.sample_prepared }}</td>
       <td>{{ sample.sample_transferred }}</td>
-      <td>{{ sample.date_transferred }}</td>
+     <td>{{ sample.date_transferred }}</td>
+     <td>
+       <a class="btn btn-secondary btn-sm">
+         Edit
+       </a>
+     </td>
    </tr>
    {% endfor %}
   </table>
