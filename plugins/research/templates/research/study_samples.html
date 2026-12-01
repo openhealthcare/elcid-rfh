@@ -10,6 +10,9 @@
   <table class="table table-striped">
     <tr>
       <th>
+        Patient
+      </th>
+      <th>
         Lab number
       </th>
       <th>
@@ -39,6 +42,12 @@
     </tr>
    {% for sample in samples %}
    <tr>
+     <td>
+       <a href="/#/patient/{{ sample.patient_id }}/">
+         {{ sample.patient_id }}
+       </a>
+     </td>
+     </td>
      <td>{{ sample.lab_number }}</td>
       <td>{{ sample.observation_datetime }}</td>
       <td>{{ sample.organism }}</td>
