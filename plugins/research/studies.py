@@ -6,6 +6,7 @@ This is a hook to enable custom downloads / data collection / display
 import collections
 import csv
 import datetime
+import json
 import os
 import shutil
 import tempfile
@@ -97,6 +98,13 @@ class StudyDefaults():
 
         return response
 
+    @classmethod
+    def get_context_data(klass):
+        """
+        Return a dict of extra context data
+        """
+        return {}
+
 
 class TBCustomStudy(StudyDefaults):
     """
@@ -160,6 +168,40 @@ class Cultureexamplestudy(StudyDefaults):
     study_name    = 'AMRBENCH'
     template_name = 'custom_studies/micro.html'
 
+
+    @classmethod
+    def get_context_data(klass):
+        """
+        Return a dict of extra context data
+        """
+        data = {}
+
+        sample_counts = {
+            'Escherichia coli': 0,
+            'Enterococcus faecium': 0,
+            'Pseudomonas aeruginosa': 0 ,
+            'Enterobacter cloacae': 0,
+            'Acinetobacter baumannii': 0,
+            'Klebsiella pneumoniae': 0,
+        }
+
+        samples = models.ResearchTriggerTest.objects.all()
+        for sample in samples:
+            sample_counts[sample.organism] += 1
+
+        sample_data = {
+            "x_axis": json.dumps(list(sample_counts.keys())),
+            "vals"  : json.dumps(
+                [
+                    ["count"] + list(sample_counts.values())
+                ]
+            )
+
+        }
+
+        data['organisms'] = sample_data
+
+        return data
 
 
 STUDY_OVERRIDES = [

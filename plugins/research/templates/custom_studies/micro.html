@@ -7,3 +7,53 @@
   </a>
 </div>
 {% endblock %}
+{% block study_body %}
+{{ block.super }}
+
+<div class="row">
+  <div class="col-md-8 col-md-offset-4">
+
+    <div class="col-md-8">
+      <h3>Organisms</h3>
+      <div id="organism_breakdown"></div>
+    </div>
+      <script>
+        c3.generate({
+          bindto: '#organism_breakdown',
+          data: {
+            columns: {{ organisms.vals | safe }},
+            type: 'bar',
+            types: {'count': 'bar'},
+            // axes: {
+            //   'duration': 'y2'
+            // },
+          },
+          legend: {
+              show: false
+          },
+          axis: {
+            x: {
+              type: 'category',
+              categories: {{ organisms.x_axis | safe }},
+              // tick: {
+              //   culling: 26,
+              //   rotate: 75,
+              //   multiline: false
+              // },
+            },
+            y: {
+              label: {
+                text: 'Count of samples',
+                position: 'outer-middle'
+              }
+            },
+          }
+        });
+      </script>
+
+
+  </div>
+</div>
+
+
+{% endblock %}

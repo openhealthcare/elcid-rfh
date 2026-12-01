@@ -177,6 +177,10 @@ class StudyDetailView(AbstractStudyDetailTemplateView):
         context['sexes']    = self.get_sex_breakdown(patients)
         context['age_groups'] = self.get_age_groups(patients)
 
+        customisables = get_study_class(study.name)
+        for k, v in customisables.get_context_data().items():
+            context[k] = v
+
         return context
 
 
