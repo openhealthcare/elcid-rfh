@@ -18,7 +18,7 @@ search_strings = [
     'Enterobacter cloacae',
     'Acinetobacter baumannii',
     'Klebsiella pneumoniae',
-    'Stapylococcus aureus'
+    'Staphylococcus aureus'
 ]
 
 
