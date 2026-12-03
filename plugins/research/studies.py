@@ -184,7 +184,7 @@ class Cultureexamplestudy(StudyDefaults):
             'Enterobacter cloacae': 0,
             'Acinetobacter baumannii': 0,
             'Klebsiella pneumoniae': 0,
-            'Stapylococcus aureus': 0
+            'Staphylococcus aureus': 0
         }
 
         samples = models.ResearchTriggerTest.objects.all()
