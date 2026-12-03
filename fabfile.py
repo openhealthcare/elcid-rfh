@@ -70,7 +70,7 @@ GIT_URL = "https://github.com/openhealthcare/elcid-rfh"
 LOG_DIR = "/usr/lib/{}/log/".format(UNIX_USER)
 # the daily back up
 BACKUP_FILE_NAME = "back.{dt}.{db_name}.sql.gz"
-BACKUP_NAME = "{backup_dir}/{backup_file_name}"
+ACKUP_NAME = "{backup_dir}/{backup_file_name}"
 
 # the release back up is take just before the release, and then restored
 RELEASE_BACKUP_NAME = "{backup_dir}/release.{dt}.{db_name}.sql.gz"
@@ -234,7 +234,7 @@ def postgres_command(command):
 #     print("Creating the database")
 
 #     select_result = local(
-#         "sudo -u postgres psql -tAc \"SELECT 1 FROM pg_database \
+#         "sudo -u postgres psql2 -tAc \"SELECT 1 FROM pg_database \
 # WHERE datname='{}'\"".format(some_env.database_name),
 #         capture=True
 #     )

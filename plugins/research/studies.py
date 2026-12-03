@@ -165,7 +165,8 @@ class Cultureexamplestudy(StudyDefaults):
     """
     study that records data on certain +ve tests
     """
-    study_name    = 'AMRBENCH'
+    study_name = 'Micro'
+#    study_name    = 'AMRBENCH'
     template_name = 'custom_studies/micro.html'
 
 
@@ -183,6 +184,7 @@ class Cultureexamplestudy(StudyDefaults):
             'Enterobacter cloacae': 0,
             'Acinetobacter baumannii': 0,
             'Klebsiella pneumoniae': 0,
+            'Stapylococcus aureus': 0
         }
 
         samples = models.ResearchTriggerTest.objects.all()
