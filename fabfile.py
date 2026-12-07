@@ -70,7 +70,7 @@ GIT_URL = "https://github.com/openhealthcare/elcid-rfh"
 LOG_DIR = "/usr/lib/{}/log/".format(UNIX_USER)
 # the daily back up
 BACKUP_FILE_NAME = "back.{dt}.{db_name}.sql.gz"
-ACKUP_NAME = "{backup_dir}/{backup_file_name}"
+BACKUP_NAME = "{backup_dir}/{backup_file_name}"
 
 # the release back up is take just before the release, and then restored
 RELEASE_BACKUP_NAME = "{backup_dir}/release.{dt}.{db_name}.sql.gz"
