@@ -313,7 +313,7 @@ class StudySamplesView(AbstractStudyDetailTemplateView):
 
         context['samples'] = samples
 
-        context['sample_count'] = models.AMRBenchTestMeta.objects.all().count()
+        context['sample_count'] = samples.count()
 
         context['organisms'] = constants.AMRBENCH_ORGANISMS
 
