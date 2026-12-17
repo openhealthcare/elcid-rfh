@@ -40,8 +40,6 @@ class Command(BaseCommand):
         lab_numbers  = [tt.lab_number for tt in models.ResearchTriggerTest.objects.all()]
 
         for observation in obs:
-   #         if observation.test.patient_id not in patient_ids:
-   #             continue # Culture not in our cohort, ignore this.
 
             if observation.test.lab_number in lab_numbers:
                 continue # Culture already registered with study, ignore this
@@ -56,6 +54,9 @@ class Command(BaseCommand):
                     tt.value = observation.observation_value
                     tt.organism = term
                     tt.save()
+
+                    meta, _ = models.AMRBenchTestMeta.objects.get_or_create(trigger_test=tt)
+
                     count = models.ResearchTriggerTest.objects.all().count()
                     print(f"Saved {count}")
 
