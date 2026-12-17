@@ -7,6 +7,21 @@
     Study Samples ({{ sample_count }})
   </h2>
 
+  <div class="row">
+    <div class="col-md-2">
+      <a href="/#/research/study/{{study.id}}/samples/{{ order_params }}" class="orange-link">
+        {{ order_text }}
+      </a>
+    </div>
+    <div class="col-md-10">
+      {% for org in organisms %}
+      <a href="/#/research/study/{{ study.id }}/samples/{% if not order_params %}?reverse=True{% else %}?a=b{% endif %}&organism={{org}}" class="orange-link">
+        {{ org }} |
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
   <table class="table table-striped">
     <tr>
       <th>

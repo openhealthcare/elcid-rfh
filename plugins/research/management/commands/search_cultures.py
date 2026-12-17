@@ -7,19 +7,11 @@ from django.core.management.base import BaseCommand
 
 from plugins.labtests.models import Observation
 
-from plugins.research import models
+from plugins.research import models, constants
 
 STUDY_ID = 1
 
-search_strings = [
-    'Escherichia coli',
-    'Enterococcus faecium',
-    'Pseudomonas aeruginosa',
-    'Enterobacter cloacae',
-    'Acinetobacter baumannii',
-    'Klebsiella pneumoniae',
-    'Staphylococcus aureus'
-]
+search_strings = constants.AMRBENCH_ORGANISMS
 
 
 class Command(BaseCommand):

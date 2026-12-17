@@ -11,7 +11,7 @@ from django.utils.functional import cached_property
 from django.http import HttpResponse, HttpResponseNotFound
 from opal.models import Patient
 
-from plugins.research import models
+from plugins.research import constants, models
 from plugins.research.studies import get_study_class
 from plugins.research.episode_categories import ResearchEpisode
 
@@ -291,9 +291,30 @@ class StudySamplesView(AbstractStudyDetailTemplateView):
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
 
+        order = 'trigger_test__observation_datetime'
+        order_text = 'Newest First'
+        order_params = '?reverse=True'
+
+
+        if 'reverse' in self.request.GET:
+            order_text = 'Oldest First'
+            order_params = ''
+            order = '-'+order
+
+        context ['order_text'] = order_text
+        context ['order_params'] = order_params
+
         context['study'] = self.study
 
-        context['samples'] = models.AMRBenchTestMeta.objects.all().order_by('trigger_test__observation_datetime')
+        samples = models.AMRBenchTestMeta.objects.all().order_by(order)
+
+        if 'organism' in self.request.GET:
+            samples = samples.filter(trigger_test__organism=self.request.GET['organism'])
+
+        context['samples'] = samples
+
         context['sample_count'] = models.AMRBenchTestMeta.objects.all().count()
+
+        context['organisms'] = constants.AMRBENCH_ORGANISMS
 
         return context
