@@ -206,6 +206,9 @@ class AMRTestMetaViewSet(LoginRequiredViewset):
             if not data[field]:
                 continue
 
+            if data[field] == 'None':
+                continue
+
             the_date = data[field][:10]
             setattr(meta, field, the_date)
 
