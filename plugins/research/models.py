@@ -1,6 +1,8 @@
 """
 Model definition for Elcid research plugin
 """
+import json
+
 from django.db import models
 from opal.core.fields import enum
 from opal.models import Patient, EpisodeSubrecord, User
@@ -141,6 +143,7 @@ class ResearchTriggerTest(models.Model):
     value                = models.TextField(blank=True, null=True)
     organism             = models.CharField(blank=True, null=True, max_length=255)
 
+
 class AMRBenchTestMeta(models.Model):
     trigger_test         = models.ForeignKey(ResearchTriggerTest, on_delete=models.CASCADE)
     # Study specific fields
@@ -151,3 +154,23 @@ class AMRBenchTestMeta(models.Model):
     date_transferred     = models.DateField(blank=True, null=True)
     dna_extracted_date   = models.DateField(blank=True, null=True)
     sent                 = models.BooleanField(blank=True, null=True)
+
+    def to_dict(self):
+        """
+        Renders this test meta to a dict
+        """
+        return {
+            'sample_saved'      : self.sample_saved,
+            'sample_location'   : self.sample_location,
+            'sample_prepared'   : self.sample_prepared,
+            'sample_transferred': self.sample_transferred,
+            'date_transferred'  : str(self.date_transferred),
+            'dna_extracted_date': str(self.dna_extracted_date),
+            'sent'              : self.sent
+        }
+
+    def to_json(self):
+        """
+        Renders this test meta to JSON
+        """
+        return json.dumps(self.to_dict())

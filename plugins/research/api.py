@@ -11,7 +11,7 @@ from opal.core.views import json_response
 
 from elcid.utils import find_patients_from_mrns
 
-from plugins.research.models import Study, StudyParticipant, ResearchNote
+from plugins.research.models import Study, StudyParticipant, ResearchNote, AMRBenchTestMeta
 
 
 class StudyViewSet(LoginRequiredViewset):
@@ -168,6 +168,49 @@ class ResearchNoteViewSet(LoginRequiredViewset):
         updated_by = user_id
         updated = datetime.datetime.now()
         note.save()
+
+        return json_response(
+            {'status': 'SAVED'}
+        )
+
+class AMRTestMetaViewSet(LoginRequiredViewset):
+    basename = 'amrtestmeta'
+
+    def update(self, request, pk=None):
+        """
+        Custom edit form for test study specific test metadata
+        """
+        print(pk)
+        print(request.data)
+        meta = AMRBenchTestMeta.objects.get(pk=pk)
+
+        UPDATE_FIELDS = [
+            'sample_saved',
+            'sample_location',
+            'sample_prepared',
+            'sample_transferred',
+            'sent'
+        ]
+
+        DATE_FIELDS = [
+            'date_transferred',
+            'dna_extracted_date',
+        ]
+
+        data = request.data['data']
+
+        for field in UPDATE_FIELDS:
+            setattr(meta, field, data[field])
+
+        for field in DATE_FIELDS:
+            if not data[field]:
+                continue
+
+            the_date = data[field][:10]
+            setattr(meta, field, the_date)
+
+
+        meta.save()
 
         return json_response(
             {'status': 'SAVED'}

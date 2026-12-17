@@ -1,0 +1,39 @@
+{% extends 'base_templates/modal_base.html' %}
+{% load forms %}
+{% block icon_name %}fa fa-pencil{% endblock %}
+{% block title %}Edit Sample Metadata{% endblock %}
+
+{% block modal_body %}
+<div class="row">
+  <div class="col-md-4">
+    {% checkbox label="Saved" model="editing.sample.sample_saved" %}
+  </div>
+  <div class="col-md-8">
+    {% input label="Location" model="editing.sample.sample_location" %}
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-4">
+    {% checkbox label="Prepared" model="editing.sample.sample_prepared" %}
+  </div>
+  <div class="col-md-8 content-offset-below">
+    {% datepicker label="Date Transferred" model="editing.sample.date_transferred" element_name="'transferdate'" %}
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    {% datepicker label="Date DNA Extracted" model="editing.sample.dna_extracted_date" element_name="'dnadate'" %}
+  </div>
+  <div class="col-md-4">
+    {% checkbox label="Sent" model="editing.sample.sent" %}
+  </div>
+</div>
+
+
+{% endblock %}
+{% block modal_delete %}{% endblock %}
+{% block modal_save %}
+    <button class="btn btn-primary btn-save" ng-click="save('save')">
+      <i class="fa fa-save"></i> Save
+    </button>
+{% endblock %}

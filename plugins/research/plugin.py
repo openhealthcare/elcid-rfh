@@ -31,4 +31,5 @@ class ResearchPlugin(plugins.OpalPlugin):
         (api.StudyRemoveParticipantsViewSet.basename, api.StudyRemoveParticipantsViewSet),
         (api.StudyCloseViewSet.basename, api.StudyCloseViewSet),
         (api.ResearchNoteViewSet.basename, api.ResearchNoteViewSet),
+        (api.AMRTestMetaViewSet.basename, api.AMRTestMetaViewSet),
     ]

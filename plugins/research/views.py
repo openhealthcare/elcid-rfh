@@ -293,7 +293,7 @@ class StudySamplesView(AbstractStudyDetailTemplateView):
 
         context['study'] = self.study
 
-        context['samples'] = models.ResearchTriggerTest.objects.all().order_by('observation_datetime')
-        context['sample_count'] = models.ResearchTriggerTest.objects.all().count()
+        context['samples'] = models.AMRBenchTestMeta.objects.all().order_by('trigger_test__observation_datetime')
+        context['sample_count'] = models.AMRBenchTestMeta.objects.all().count()
 
         return context

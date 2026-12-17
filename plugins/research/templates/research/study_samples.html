@@ -49,8 +49,8 @@
    {% for sample in samples %}
    <tr>
      <td>
-       <a href="/#/patient/{{ sample.patient_id }}/" class="orange-link">
-         {{ sample.patient_id }}
+       <a href="/#/patient/{{ sample.trigger_test.patient_id }}/" class="orange-link">
+         {{ sample.trigger_test.patient_id }}
        </a>
      </td>
      </td>
@@ -65,7 +65,7 @@
       <td>{{ sample.dna_extracted_date }}</td>
       <td>{{ sample.sent }}</td>
      <td>
-       <a class="btn btn-secondary btn-sm" ng-click="open_modal('EditSampleCtrl', '/templates/research/modals/edit_amr_sample.html', {sample_id: {{sample.id}}, sample_data: {{sample.to_dict}}  })">
+       <a class="btn btn-secondary btn-sm" ng-click="open_modal('EditAMRSampleCtrl', '/templates/research/modals/edit_amr_sample.html', {sample_id: {{sample.id}}, sample_data: {{sample.to_json}}  })">
          Edit
        </a>
      </td>

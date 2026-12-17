@@ -32,4 +32,8 @@ angular.module('opal.controllers').controller('EditAMRSampleCtrl', function(
 
     }
 
-})
+    $scope.cancel = function(){
+        $modalInstance.close('Cancel');
+    }
+
+});
