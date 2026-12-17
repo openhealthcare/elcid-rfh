@@ -20,6 +20,7 @@ class ResearchPlugin(plugins.OpalPlugin):
             'js/controllers/remove_participant.js',
             'js/controllers/new_research_note.js',
             'js/controllers/edit_research_note.js',
+            'js/controllers/edit_amr_sample.js'
         ]
     }
 

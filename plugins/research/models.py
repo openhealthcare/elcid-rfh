@@ -140,9 +140,14 @@ class ResearchTriggerTest(models.Model):
     reported_datetime    = models.DateTimeField(blank=True, null=True)
     value                = models.TextField(blank=True, null=True)
     organism             = models.CharField(blank=True, null=True, max_length=255)
+
+class AMRBenchTestMeta(models.Model):
+    trigger_test         = models.ForeignKey(ResearchTriggerTest, on_delete=models.CASCADE)
     # Study specific fields
     sample_saved         = models.BooleanField(default=False)
     sample_location      = models.CharField(blank=True, null=True, max_length=255)
     sample_prepared      = models.BooleanField(default=False)
     sample_transferred   = models.BooleanField(default=False)
     date_transferred     = models.DateField(blank=True, null=True)
+    dna_extracted_date   = models.DateField(blank=True, null=True)
+    sent                 = models.BooleanField(blank=True, null=True)

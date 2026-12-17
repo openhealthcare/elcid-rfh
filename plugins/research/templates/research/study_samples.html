@@ -37,6 +37,12 @@
         Transfer date
       </th>
       <th>
+        DNA Extracted
+      </th>
+      <th>
+        Sent
+      </th>
+      <th>
         Edit
       </th>
     </tr>
@@ -48,16 +54,18 @@
        </a>
      </td>
      </td>
-     <td>{{ sample.lab_number }}</td>
-      <td>{{ sample.observation_datetime }}</td>
-      <td>{{ sample.organism }}</td>
+     <td>{{ sample.trigger_test.lab_number }}</td>
+      <td>{{ sample.trigger_test.observation_datetime }}</td>
+      <td>{{ sample.trigger_test.organism }}</td>
       <td>{{ sample.sample_saved }}</td>
       <td>{{ sample.sample_location }}</td>
       <td>{{ sample.sample_prepared }}</td>
       <td>{{ sample.sample_transferred }}</td>
-     <td>{{ sample.date_transferred }}</td>
+      <td>{{ sample.date_transferred }}</td>
+      <td>{{ sample.dna_extracted_date }}</td>
+      <td>{{ sample.sent }}</td>
      <td>
-       <a class="btn btn-secondary btn-sm">
+       <a class="btn btn-secondary btn-sm" ng-click="open_modal('EditSampleCtrl', '/templates/research/modals/edit_amr_sample.html', {sample_id: {{sample.id}}, sample_data: {{sample.to_dict}}  })">
          Edit
        </a>
      </td>
