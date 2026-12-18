@@ -12,7 +12,7 @@ from plugins.admissions import loader, logger, constants, models
 
 class Command(BaseCommand):
     def handle(self, *args, **kwargs):
-        forty_days_ago = timezone.now() - datetime.timedelta(40)
+        forty_days_ago = timezone.now() - datetime.timedelta(hours=3)
         time_start = time.time()
         try:
             created = loader.load_transfer_history_since(forty_days_ago)
